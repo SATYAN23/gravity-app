@@ -76,7 +76,7 @@ def momentum(gravity, height, momentumPercentage1, momentumPercentage2, mass1, m
     pf2 = (momentumPercentage2 * pi2) / 100
     v1 = pf1 / mass1
     v2 = pf2 / mass2
-    global d1
+    global d1, d2
     d1 = (v1 * v1) / (2 * gravity)
     d2 = (v2 * v2) / (2 * gravity)
 
@@ -98,14 +98,21 @@ def momentum(gravity, height, momentumPercentage1, momentumPercentage2, mass1, m
             ycd1 -= 1
         if yc == 650 and ycd2 >= ycf2:
             ycd2 -= 1
-        drawred = font.render(str(round(decimal.Decimal(d1), 2)), True, red)
+        pygame.draw.circle(window, red, (xc1, ycd1 - 21), 20)
+        pygame.draw.line(window, red, (50, ycf1 - 1), (1270, ycf1 - 1), 2)
+        pygame.draw.circle(window, blue, (xc2, ycd2 - 21), 20)
+        pygame.draw.line(window, blue, (50, ycf2 - 1), (1270, ycf2 - 1), 2)
+        pygame.draw.line(window, black, (50, 650), (1350, 650), 4)
+        pygame.draw.line(window, black, (1350, 650), (1350, 50), 4)    
+        drawred = font.render(str(round(decimal.Decimal(700-ycd1), 2)), True, red)
         window.blit(drawred, (1280, ycf1 - 20))
-        drawblue = font.render(str(round(decimal.Decimal(d2), 2)), True, blue)
+        drawblue = font.render(str(round(decimal.Decimal(-ycd2), 2)), True, blue)
         window.blit(drawblue, (1280, ycf2 - 20))
         drawblue = font.render('MAX BOUNCE', True, black)
         window.blit(drawblue, (1215, 100))
         drawblue = font.render('FINAL POSITION', True, black)
-        window.blit(drawblue, (1200, 620))    
+        window.blit(drawblue, (1200, 620))
+
         pygame.display.update()
 class parameters():
     d1=100
@@ -130,14 +137,7 @@ class parameters():
             ycd2 -= 1        
     while runningparameters:
         window.fill(gray)
-        pygame.draw.line(window, black, (50, 650), (1350, 650), 4)
-        pygame.draw.line(window, black, (1350, 650), (1350, 50), 4)
-        pygame.draw.circle(window, red, (xc1, ycd1 - 21), 20)
-        pygame.draw.line(window, red, (50, ycf1 - 1), (1270, ycf1 - 1), 2)
-        pygame.draw.circle(window, blue, (xc2, ycd2 - 21), 20)
-        pygame.draw.line(window, blue, (50, ycf2 - 1), (1270, ycf2 - 1), 2)
-        pygame.draw.line(window, black, (50, 650), (1350, 650), 4)
-        pygame.draw.line(window, black, (1350, 650), (1350, 50), 4)
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 runningparameters = False
@@ -164,6 +164,7 @@ class parameters():
                 event.ui_object_id == 'text_button'):
                 pygame_widgets.update(event)
                 momentum(gravity, height, momentumPercentage1, momentumPercentage2, mass1, mass2)
+
         manager.update(clock.tick(60)/1000)    
         manager.draw_ui(window)
         pygame.display.update()
